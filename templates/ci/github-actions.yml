@@ -1,0 +1,33 @@
+name: SpecRelay CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  spec-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci || npm install
+      - run: npm run spec:lint
+
+  todo-example:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/todo-web-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci || npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specrelay.local/schemas/project-profile.schema.json",
+  "title": "SpecRelay Project Profile",
+  "type": "object",
+  "required": ["status", "projectType", "profiles", "commands"],
+  "properties": {
+    "status": {
+      "enum": ["Draft", "Ready", "In Progress", "Verified", "Shipped", "Deprecated"]
+    },
+    "projectType": {
+      "type": "object",
+      "required": ["platform", "language"],
+      "properties": {
+        "platform": { "type": "string" },
+        "language": { "type": "string" },
+        "framework": { "type": "string" },
+        "runtime": { "type": "string" }
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "properties": {
+        "platformProfile": { "type": "string" },
+        "languageProfile": { "type": "string" },
+        "testingProfile": { "type": "string" },
+        "deliveryProfile": { "type": "string" }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}
+

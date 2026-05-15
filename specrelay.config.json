@@ -1,0 +1,92 @@
+{
+  "frameworkVersion": "0.1.0",
+  "profile": {
+    "projectProfile": "spec/project-profile.md",
+    "platform": "custom",
+    "language": "custom",
+    "testingProfile": "custom",
+    "deliveryProfile": "custom"
+  },
+  "paths": {
+    "agentContract": "spec/agents/agent-contract.md",
+    "contextLoading": "spec/agents/context-loading.md",
+    "featureIndex": "spec/features/index.md",
+    "frdManifest": "FRD/manifest.md",
+    "taskPacketTemplate": "spec/agents/task-packet-template.md",
+    "specReviewChecklist": "spec/review/spec-review-checklist.md",
+    "humanApprovalGates": "spec/review/human-approval-gates.md",
+    "securityChecklist": "spec/security/web-app-security-checklist.md",
+    "capabilityMatrix": "spec/capability-matrix.md",
+    "mcpRegistry": "spec/mcp/model-tool-registry.md",
+    "mcpRoutingPolicy": "spec/mcp/routing-policy.md",
+    "mcpCostPolicy": "spec/mcp/cost-optimization-policy.md",
+    "mcpFallbackPolicy": "spec/mcp/fallback-policy.md",
+    "mcpHandoffContract": "spec/mcp/handoff-contract.md",
+    "mcpBudgetPolicy": "spec/mcp/budget-policy.md",
+    "mcpSecurityPolicy": "spec/mcp/security-policy.md"
+  },
+  "rules": {
+    "implementFromSpecNotFRD": true,
+    "requireReadyStatusForImplementation": true,
+    "useIndexesBeforeSpecs": true,
+    "requireTaskPacketForImplementation": true,
+    "requireHumanApprovalForReady": true
+  },
+  "qualityGates": {
+    "requireSpecLint": true,
+    "requireHumanApprovalForReady": true,
+    "requireSecurityReviewForSensitiveChanges": true,
+    "requireVerificationEvidence": true,
+    "requireDecisionRecordForArchitectureChanges": true
+  },
+  "antiHallucination": {
+    "requireSourcesForRequirements": true,
+    "requireEvidenceLabels": true,
+    "requireConfidenceLabels": true,
+    "blockLowConfidenceReadySpecs": true,
+    "blockUnapprovedAssumptions": true,
+    "blockQuestionEvidenceInReadySpecs": true,
+    "requireAcceptanceCriteriaTraceability": true
+  },
+  "tokenBudget": {
+    "defaultTaskSize": "small",
+    "tiny": {
+      "maxSpecFiles": 2,
+      "maxSourceFiles": 2
+    },
+    "small": {
+      "maxSpecFiles": 5,
+      "maxSourceFiles": 5
+    },
+    "medium": {
+      "maxSpecFiles": 8,
+      "maxSourceFiles": 10
+    },
+    "large": {
+      "splitIntoTaskPackets": true
+    }
+  },
+  "costOptimization": {
+    "enabled": true,
+    "defaultStrategy": "cheapest-capable-executor",
+    "preferDeterministicTools": true,
+    "requireReasonForPremiumExecutor": true,
+    "requireEscalationLogForFallback": true,
+    "maxDefaultCostTier": "Low",
+    "premiumCostTiers": ["High"],
+    "executorOrder": [
+      "local-deterministic-tools",
+      "low-cost-model",
+      "mid-tier-model",
+      "specialized-model",
+      "premium-reasoning-model",
+      "human-review"
+    ]
+  },
+  "schemas": {
+    "config": "schemas/specrelay.config.schema.json",
+    "projectProfile": "schemas/project-profile.schema.json",
+    "featureSpec": "schemas/feature-spec.schema.json",
+    "taskPacket": "schemas/task-packet.schema.json"
+  }
+}

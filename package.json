@@ -1,0 +1,55 @@
+{
+  "name": "specrelay-framework",
+  "version": "0.1.0",
+  "private": false,
+  "description": "An MCP-driven, cost-aware, evidence-backed framework for spec-based agentic development.",
+  "license": "UNLICENSED",
+  "author": {
+    "name": "Ayan Sarkar",
+    "email": "cto@webskitters.com",
+    "url": "https://linkedin.com/in/ayansarkar-webskitters"
+  },
+  "copyright": "Copyright © 2026 Ayan Sarkar and Webskitters Technology Solutions Pvt. Ltd. All rights reserved.",
+  "keywords": [
+    "spec-driven-development",
+    "agentic-development",
+    "codex",
+    "mcp",
+    "ai-coding",
+    "developer-tools"
+  ],
+  "bin": {
+    "specrelay": "bin/specrelay.js"
+  },
+  "scripts": {
+    "specrelay": "node bin/specrelay.js",
+    "spec:lint": "node scripts/spec-lint.js",
+    "spec:validate": "node bin/specrelay.js validate",
+    "example:install": "npm install --prefix examples/todo-web-app",
+    "example:test": "npm test --prefix examples/todo-web-app",
+    "mcp:smoke": "npm run smoke --prefix examples/mcp/cost-router-server"
+  },
+  "files": [
+    "AGENTS.md",
+    "ADOPTION.md",
+    "CHANGELOG.md",
+    "CONTRIBUTORS.md",
+    "GLOSSARY.md",
+    "LICENSE",
+    "README.md",
+    "CLI.md",
+    "DISTRIBUTION.md",
+    "VERSION.md",
+    "bin/",
+    "blueprints/",
+    "prompts/",
+    "schemas/",
+    "scripts/",
+    "spec/",
+    "templates/",
+    "specrelay.config.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

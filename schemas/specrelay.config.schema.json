@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specrelay.local/schemas/specrelay.config.schema.json",
+  "title": "SpecRelay Config",
+  "type": "object",
+  "required": ["frameworkVersion", "profile", "paths", "rules", "qualityGates", "antiHallucination", "tokenBudget", "costOptimization"],
+  "properties": {
+    "frameworkVersion": {
+      "type": "string"
+    },
+    "profile": {
+      "type": "object",
+      "required": ["projectProfile", "platform", "language", "testingProfile", "deliveryProfile"],
+      "properties": {
+        "projectProfile": { "type": "string" },
+        "platform": { "type": "string" },
+        "language": { "type": "string" },
+        "testingProfile": { "type": "string" },
+        "deliveryProfile": { "type": "string" }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "qualityGates": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "antiHallucination": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "tokenBudget": {
+      "type": "object",
+      "required": ["defaultTaskSize"],
+      "properties": {
+        "defaultTaskSize": {
+          "enum": ["tiny", "small", "medium", "large", "program"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "costOptimization": {
+      "type": "object",
+      "required": ["enabled", "defaultStrategy", "preferDeterministicTools", "requireReasonForPremiumExecutor"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "defaultStrategy": { "type": "string" },
+        "preferDeterministicTools": { "type": "boolean" },
+        "requireReasonForPremiumExecutor": { "type": "boolean" },
+        "requireEscalationLogForFallback": { "type": "boolean" },
+        "maxDefaultCostTier": {
+          "enum": ["Free", "Low", "Medium", "High"]
+        },
+        "premiumCostTiers": {
+          "type": "array",
+          "items": {
+            "enum": ["Free", "Low", "Medium", "High"]
+          }
+        },
+        "executorOrder": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "schemas": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

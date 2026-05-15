@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SpecRelay Todo Example</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-panel" aria-labelledby="app-title">
+        <header>
+          <p class="eyebrow">SpecRelay example</p>
+          <h1 id="app-title">Todo List</h1>
+        </header>
+
+        <form id="todo-form" class="todo-form">
+          <label for="todo-input">New todo</label>
+          <div class="input-row">
+            <input id="todo-input" name="todo" autocomplete="off" placeholder="Add a task">
+            <button type="submit">Add</button>
+          </div>
+        </form>
+
+        <div class="filters" aria-label="Todo filters">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+
+        <p id="empty-state" class="empty-state">No todos yet.</p>
+        <ul id="todo-list" class="todo-list" aria-label="Todos"></ul>
+      </section>
+    </main>
+
+    <script src="./todoStore.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

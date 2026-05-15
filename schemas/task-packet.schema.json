@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specrelay.local/schemas/task-packet.schema.json",
+  "title": "SpecRelay Task Packet",
+  "type": "object",
+  "required": ["goal", "contextFilesToRead", "filesInScope", "acceptanceCriteria", "verificationRequired"],
+  "properties": {
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contextFilesToRead": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "filesInScope": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "filesOutOfScope": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "verificationRequired": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}
+
