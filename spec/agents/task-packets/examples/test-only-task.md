@@ -38,9 +38,9 @@ Read only these first:
 
 - Task size: Small
 - Max cost tier: Low
-- Preferred executor: cheapest test-capable coding executor
-- Fallback executor: mid-tier coding model if tests require refactor reasoning
-- Premium executor allowed: No
+- Preferred executor: local test tools and Codex
+- Fallback executor: human review if tests require refactor reasoning beyond scope
+- Non-Codex executor allowed: No
 
 ## Verification Required
 

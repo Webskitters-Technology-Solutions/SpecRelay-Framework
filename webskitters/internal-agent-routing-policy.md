@@ -4,15 +4,16 @@ This policy customizes SpecRelay routing for Webskitters usage.
 
 ## Default Rule
 
-Use the cheapest capable executor that can complete the task with acceptable quality and verification.
+Use Codex as the active model executor for now. Use deterministic local tools first whenever they can complete or verify the task.
+
+The multi-model routing layer is reserved for a later rollout after Webskitters approves providers, budgets, privacy rules, and handoff controls.
 
 ## Preferred Order
 
 1. Local deterministic tools for search, lint, format, tests, build, and validation.
-2. Low-cost model for small docs, summaries, index updates, and boilerplate.
-3. Mid-tier coding model for normal implementation and test authoring.
-4. Specialized model/tool for visual, design, Figma, mobile, or domain-specific tasks.
-5. Premium reasoning model only for high-risk architecture, security, privacy, data, or ambiguous planning.
+2. Codex for spec ingestion, docs, implementation, tests, review, and verification orchestration.
+3. Human review for architecture, security, privacy, data, payment, or production-impacting decisions.
+4. Future MCP model/tool routing only after explicit approval.
 
 ## Approval Required
 
@@ -20,6 +21,7 @@ Human approval is required before:
 
 - sending private client material to external models
 - using premium executors above the project budget
+- enabling any non-Codex model executor
 - changing architecture
 - changing auth, payments, privacy, or data deletion behavior
 - deployment or production-impacting operations
@@ -36,4 +38,3 @@ For escalations, record:
 - verification result
 
 Use `spec/mcp/escalation-log.md` in the project.
-

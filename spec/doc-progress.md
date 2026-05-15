@@ -255,3 +255,23 @@ Added optional Webskitters-specific standards, delivery checklist, internal rout
 
 - [ ] Add project-specific Webskitters profiles only inside project repositories.
 - [ ] Add internal pilot feedback after first usage.
+
+## 2026-05-15 - Codex-only active rollout
+
+### Context
+
+Updated SpecRelay so the initial Webskitters usage path keeps Codex as the active model executor. Multi-model MCP routing remains documented as a future extension point, but non-Codex model execution now requires explicit project approval.
+
+### Evidence
+
+- Config: `specrelay.config.json`
+- Routing policy: `spec/mcp/routing-policy.md`
+- Model/tool registry: `spec/mcp/model-tool-registry.md`
+- Cost policy: `spec/mcp/cost-optimization-policy.md`
+- Internal policy: `webskitters/internal-agent-routing-policy.md`
+- Help pages: `help.html`, `docs/index.html`
+
+### Follow-ups
+
+- [ ] Add approved-provider profiles only after Webskitters decides to enable non-Codex executors.
+- [ ] Add real cost tracking before premium or external model routing is enabled.

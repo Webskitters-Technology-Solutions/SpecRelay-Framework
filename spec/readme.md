@@ -4,7 +4,7 @@ This directory contains the operating system for SpecRelay Framework: MCP-driven
 
 It is designed to let humans and agents collaborate through structured artifacts instead of vague prompts. A good spec gives agents enough context to work independently while keeping human intent, constraints, and review points visible.
 
-The framework is intended to work across AI coding tools such as Codex, Claude Code, Windsurf, Antigravity, and similar agentic developer environments.
+The current rollout uses Codex as the active model executor. The framework keeps adapter docs for Claude Code, Windsurf, Antigravity, and similar environments as future compatibility paths after a project approves them.
 
 ## Principles
 

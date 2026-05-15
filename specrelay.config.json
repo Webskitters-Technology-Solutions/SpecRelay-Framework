@@ -68,7 +68,10 @@
   },
   "costOptimization": {
     "enabled": true,
-    "defaultStrategy": "cheapest-capable-executor",
+    "activeExecutorMode": "codex-only",
+    "defaultExecutor": "codex",
+    "defaultStrategy": "codex-with-local-tools",
+    "futureStrategy": "cheapest-capable-executor",
     "preferDeterministicTools": true,
     "requireReasonForPremiumExecutor": true,
     "requireEscalationLogForFallback": true,
@@ -76,10 +79,7 @@
     "premiumCostTiers": ["High"],
     "executorOrder": [
       "local-deterministic-tools",
-      "low-cost-model",
-      "mid-tier-model",
-      "specialized-model",
-      "premium-reasoning-model",
+      "codex",
       "human-review"
     ]
   },

@@ -37,9 +37,9 @@ Read only these first:
 
 - Task size: Tiny
 - Max cost tier: Low
-- Preferred executor: low-cost model or local edit
+- Preferred executor: local edit or Codex
 - Fallback executor: manual review
-- Premium executor allowed: No
+- Non-Codex executor allowed: No
 
 ## Verification Required
 

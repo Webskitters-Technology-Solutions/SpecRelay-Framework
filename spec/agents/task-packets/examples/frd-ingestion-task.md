@@ -46,9 +46,9 @@ Read only these first:
 
 - Task size: Medium
 - Max cost tier: Medium
-- Preferred executor: low-cost or mid-tier model
+- Preferred executor: Codex
 - Fallback executor: split ingestion by document
-- Premium executor allowed: No unless source ambiguity blocks progress
+- Non-Codex executor allowed: No unless source ambiguity blocks progress and approval is recorded
 
 ## Verification Required
 

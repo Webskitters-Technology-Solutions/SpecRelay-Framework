@@ -502,7 +502,7 @@
               <p class="eyebrow">SpecRelay Framework</p>
               <h2>Build with AI without losing control.</h2>
               <p class="hero-copy">
-                SpecRelay helps a development team turn raw client documents into verified specs, then route each task to the cheapest capable model, tool, or local command.
+                SpecRelay helps a development team turn raw client documents into verified specs, then use local tools and Codex to implement only what is evidence-backed.
               </p>
               <div class="hero-actions">
                 <a class="btn" href="#wizard">Start the wizard</a>
@@ -549,7 +549,7 @@
                   <path d="M316 284 l12 -8 v16z"></path>
                   <path d="M118 150 l-8 12 h16z"></path>
                 </g>
-                <text x="360" y="376" text-anchor="middle" fill="#3157a4" font-size="20" font-weight="800">Cheapest capable executor, verified before progress.</text>
+                <text x="360" y="376" text-anchor="middle" fill="#3157a4" font-size="20" font-weight="800">Local tools first, Codex execution, verified before progress.</text>
               </svg>
             </div>
           </div>
@@ -580,7 +580,7 @@
                   </div>
                   <div class="step">
                     <div class="step-num">5</div>
-                    <div><h3>Route and verify</h3><p>Use local tools first, then the cheapest capable model. Verify with tests before logging progress.</p></div>
+                    <div><h3>Route and verify</h3><p>Use local tools first, then Codex. Verify with tests before logging progress.</p></div>
                   </div>
                 </div>
               </div>
@@ -595,7 +595,7 @@
                     <rect x="42" y="212" width="536" height="56" rx="8" fill="#eaf7f1" stroke="#89bca7"></rect>
                     <text x="310" y="248" text-anchor="middle" fill="#125042" font-size="20" font-weight="800">task packet: one bounded job</text>
                     <rect x="42" y="296" width="536" height="56" rx="8" fill="#f1ecff" stroke="#a99ad3"></rect>
-                    <text x="310" y="332" text-anchor="middle" fill="#463075" font-size="20" font-weight="800">MCP routing: best executor by cost and capability</text>
+                    <text x="310" y="332" text-anchor="middle" fill="#463075" font-size="20" font-weight="800">Codex execution with future MCP extension points</text>
                   </g>
                   <g stroke="#1b6f5f" stroke-width="4" stroke-linecap="round">
                     <path d="M310 100 v28"></path>
@@ -741,7 +741,7 @@ webskitters/
 
           <section class="section" id="cost">
             <h2>Cost Control</h2>
-            <p class="section-intro">SpecRelay is designed to avoid using expensive models for simple work.</p>
+            <p class="section-intro">SpecRelay currently uses Codex as the model executor and avoids extra paid model routes until they are approved.</p>
             <div class="visual">
               <svg viewBox="0 0 780 260" role="img" aria-label="Cost-aware executor routing diagram">
                 <rect width="780" height="260" rx="12" fill="#ffffff"></rect>
@@ -750,17 +750,17 @@ webskitters/
                   <text x="93" y="123" text-anchor="middle">Local</text>
                   <text x="93" y="145" text-anchor="middle">Tools</text>
                   <rect x="184" y="92" width="130" height="76" rx="8" fill="#e9f3ff" stroke="#91acd2"></rect>
-                  <text x="249" y="123" text-anchor="middle">Low-cost</text>
-                  <text x="249" y="145" text-anchor="middle">Model</text>
+                  <text x="249" y="123" text-anchor="middle">Codex</text>
+                  <text x="249" y="145" text-anchor="middle">Default</text>
                   <rect x="340" y="92" width="130" height="76" rx="8" fill="#f4f0ff" stroke="#afa2d7"></rect>
-                  <text x="405" y="123" text-anchor="middle">Mid-tier</text>
-                  <text x="405" y="145" text-anchor="middle">Model</text>
+                  <text x="405" y="123" text-anchor="middle">Human</text>
+                  <text x="405" y="145" text-anchor="middle">Review</text>
                   <rect x="496" y="92" width="130" height="76" rx="8" fill="#fff7e6" stroke="#d6b36a"></rect>
-                  <text x="561" y="123" text-anchor="middle">Specialized</text>
-                  <text x="561" y="145" text-anchor="middle">Model</text>
+                  <text x="561" y="123" text-anchor="middle">Future</text>
+                  <text x="561" y="145" text-anchor="middle">MCP</text>
                   <rect x="652" y="92" width="100" height="76" rx="8" fill="#fff1f1" stroke="#d99a9a"></rect>
-                  <text x="702" y="123" text-anchor="middle">Premium</text>
-                  <text x="702" y="145" text-anchor="middle">Model</text>
+                  <text x="702" y="123" text-anchor="middle">Blocked</text>
+                  <text x="702" y="145" text-anchor="middle">Until OK</text>
                 </g>
                 <g stroke="#1b6f5f" stroke-width="4" stroke-linecap="round">
                   <path d="M158 130 h26"></path>
@@ -768,12 +768,12 @@ webskitters/
                   <path d="M470 130 h26"></path>
                   <path d="M626 130 h26"></path>
                 </g>
-                <text x="390" y="218" text-anchor="middle" fill="#617083" font-size="18">Escalate only when cheaper executors cannot pass verification.</text>
+                <text x="390" y="218" text-anchor="middle" fill="#617083" font-size="18">External models stay disabled until cost, privacy, and approval rules are ready.</text>
               </svg>
             </div>
             <div class="grid cols-2" style="margin-top:16px;">
-              <div class="card"><h3>Cheap tasks</h3><p>Search, lint, format, test execution, small docs, index updates, simple boilerplate.</p></div>
-              <div class="card"><h3>Premium tasks</h3><p>Architecture, security, privacy, data, billing, ambiguous planning, or specialist vision/design work.</p></div>
+              <div class="card"><h3>Local first</h3><p>Search, lint, format, test execution, validation, builds, and browser checks should run locally whenever possible.</p></div>
+              <div class="card"><h3>Codex default</h3><p>Use Codex for spec ingestion, implementation, test authoring, review, and verification orchestration.</p></div>
             </div>
           </section>
 
@@ -839,8 +839,8 @@ webskitters/
                 <p>Stop and run ingestion first. Implementation should use structured specs under <code>spec/</code>, not raw documents under <code>FRD/</code>.</p>
               </details>
               <details data-keywords="cost premium expensive model routing">
-                <summary>An expensive model is being used for a small task</summary>
-                <p>Check the task packet cost budget and <code>spec/mcp/cost-optimization-policy.md</code>. Small tasks should use local tools or low-cost executors.</p>
+                <summary>An external or premium model is being used</summary>
+                <p>Stop and check <code>spec/mcp/routing-policy.md</code>. Current mode is Codex-only unless the project has approved another executor.</p>
               </details>
               <details data-keywords="tests playwright mocha chai install browser">
                 <summary>Playwright test fails because browser is missing</summary>

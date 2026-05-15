@@ -2,9 +2,12 @@
 
 These prompts help developers use SpecRelay across AI coding tools.
 
-Use them with:
+Current recommended use:
 
 - Codex
+
+Future compatible tools, when approved:
+
 - Claude Code
 - Windsurf
 - Antigravity
@@ -21,4 +24,3 @@ Use them with:
 - `add-tests.md`
 - `run-verification.md`
 - `regenerate-after-frd-change.md`
-

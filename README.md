@@ -2,7 +2,7 @@
 
 SpecRelay Framework is an MCP-driven, cost-aware, evidence-backed framework for spec-based agentic development.
 
-The goal is to make AI-assisted software work predictable, token-friendly, and cost-efficient by forcing every meaningful action to start from a written specification, route through the cheapest capable executor, and end with traceable verification evidence.
+The goal is to make Codex-assisted software work predictable, token-friendly, and cost-efficient by forcing every meaningful action to start from a written specification, use local tools first, run Codex from bounded context, and end with traceable verification evidence.
 
 ## Core Idea
 
@@ -24,8 +24,8 @@ flowchart TD
     B --> C["Structured specs"]
     C --> D["Spec review gate"]
     D --> E["Task packet"]
-    E --> F["Cost-aware MCP routing"]
-    F --> G["Best available executor"]
+    E --> F["Local tools first"]
+    F --> G["Codex execution"]
     G --> H["Verification"]
     H --> I["Fallback or progress log"]
 ```
@@ -112,9 +112,9 @@ Low-confidence requirements, unresolved questions, and unapproved assumptions ca
 
 ## Cost Rule
 
-Use the cheapest capable executor.
+Use local deterministic tools first, then Codex for model reasoning and implementation.
 
-Local deterministic tools should run before model calls. Premium models should be reserved for tasks that require deep reasoning, specialized modality, security/architecture judgment, or escalation after cheaper executors fail verification.
+The framework keeps MCP-based multi-model routing as a future extension point, but the current default rollout is Codex-only. External or premium model routes should be enabled only after project approval for cost, privacy, and handoff controls.
 
 ## Definition Of Done
 

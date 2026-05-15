@@ -67,9 +67,7 @@ Fill in:
 Use:
 
 - Codex: `adapters/codex.md`
-- Claude Code: `adapters/claude-code.md`
-- Windsurf: `adapters/windsurf.md`
-- Antigravity: `adapters/antigravity.md`
+- Future approved adapters: `adapters/claude-code.md`, `adapters/windsurf.md`, `adapters/antigravity.md`
 
 ## 4. Run The Agent
 

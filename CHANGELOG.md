@@ -42,3 +42,4 @@ Initial SpecRelay Framework release.
 - CLI commands
 - MCP cost-router server example
 - distribution docs
+- Codex-only active rollout mode with future MCP model routes reserved for explicit approval

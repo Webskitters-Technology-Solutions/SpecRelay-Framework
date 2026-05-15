@@ -16,7 +16,8 @@ Core rule:
 
 - `FRD/` is raw source material for ingestion.
 - `spec/` is structured execution context.
-- Use the cheapest capable executor for each task.
+- Current rollout mode is Codex-only for model execution.
+- Use local deterministic tools before Codex whenever possible.
 
 Do not load `FRD/` during implementation unless the task is FRD ingestion, clarification, or spec regeneration.
 
@@ -27,7 +28,7 @@ Before editing:
 3. Use indexes before opening full specs.
 4. Keep changes inside the declared scope.
 5. Treat project facts as facts only when backed by evidence.
-6. Prefer local deterministic tools before paid or premium model calls.
+6. Do not route to non-Codex models unless the project explicitly enables them.
 
 After editing:
 

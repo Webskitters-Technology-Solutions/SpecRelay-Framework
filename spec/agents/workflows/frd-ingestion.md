@@ -40,10 +40,10 @@ The workflow may create or update:
 
 ## Routing And Cost
 
-- Preferred executor: low-cost or mid-tier model with strong summarization and structuring ability.
+- Preferred executor: Codex with bounded source files from `FRD/manifest.md`.
 - Max cost tier: Medium by default.
-- Premium executor allowed: only for high ambiguity, high volume, or sensitive product/architecture interpretation.
-- Fallback: split ingestion by source document and continue with the next cheapest capable executor.
+- External executor allowed: only after approval for high ambiguity, high volume, or sensitive product/architecture interpretation.
+- Fallback: split ingestion by source document and continue with Codex from a bounded handoff packet.
 
 ## Steps
 

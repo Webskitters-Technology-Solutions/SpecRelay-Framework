@@ -4,29 +4,27 @@ SpecRelay Framework is cost-aware by default.
 
 ## Default Rule
 
-Use the cheapest capable executor.
+Use local deterministic tools first, then Codex.
 
-Do not use premium or complex models for routine work.
+Do not use external, premium, or complex models for routine work. In the current rollout, non-Codex model routes are disabled unless a project explicitly approves them.
 
 ## Executor Order
 
 1. Local deterministic tools.
-2. Low-cost model.
-3. Mid-tier model.
-4. Specialized model.
-5. Premium reasoning model.
-6. Human review.
+2. Codex.
+3. Human review.
+4. Future approved MCP executor.
 
-## Premium Model Allowed When
+## External Or Premium Model Allowed When
 
-- lower-cost executor failed verification
+- local tools or Codex failed verification
 - task requires deep reasoning
 - task has high ambiguity
 - task affects architecture, security, privacy, data, billing, or public APIs
 - task requires specialized modality such as vision or design interpretation
-- human explicitly requests a premium executor
+- human explicitly approves the executor
 
-## Premium Model Not Allowed For
+## External Or Premium Model Not Allowed For
 
 - formatting
 - linting
@@ -40,7 +38,7 @@ Do not use premium or complex models for routine work.
 
 ## Cost Decision Record
 
-Use this format when selecting a High cost executor:
+Use this format when selecting a non-Codex or High cost executor:
 
 ```md
 ## Cost Decision
@@ -55,4 +53,4 @@ Use this format when selecting a High cost executor:
 
 ## De-Escalation Rule
 
-After a premium model produces a plan or difficult reasoning output, implementation should return to the cheapest capable coding executor when possible.
+After an approved external or premium executor produces a plan or difficult reasoning output, implementation should return to Codex when possible.

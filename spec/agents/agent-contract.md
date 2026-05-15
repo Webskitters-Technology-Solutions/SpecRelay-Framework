@@ -1,6 +1,6 @@
 # Agent Contract
 
-This contract is the portable instruction set for AI coding tools such as Codex, Claude Code, Windsurf, Antigravity, and similar agents.
+This contract is the portable instruction set for Codex-based SpecRelay tasks. Future adapters can reuse it for other AI coding tools after they are approved for the project.
 
 Use it at the start of any agent task.
 
@@ -13,7 +13,7 @@ You must:
 - read only the context files listed in the task packet
 - use indexes before opening full specs
 - prefer deterministic local tools before model calls
-- use the cheapest capable executor for the task
+- use Codex as the model executor unless the project explicitly enables another route
 - keep changes inside the assigned scope
 - treat project-specific claims as facts only when backed by source, code, tests, command output, or human approval
 - label missing evidence as an assumption or question
@@ -30,7 +30,7 @@ You must not:
 - rewrite requirements while implementing them
 - present inferred or remembered information as project fact
 - invent APIs, files, screens, roles, business rules, or requirements
-- use premium or expensive models for routine tasks without a recorded reason
+- use non-Codex or premium executors without explicit approval
 - introduce new architecture without a spec or decision record
 - modify files outside the declared scope unless blocked
 - claim verification that was not performed
@@ -59,15 +59,15 @@ Do not implement from `Evidence: Assumption`, `Evidence: Question`, or `Confiden
 
 ## Cost Rules
 
-Use premium or high-cost executors only when:
+Use non-Codex, premium, or high-cost executors only when:
 
-- cheaper executors failed verification
+- Codex or local tools failed verification
 - the task requires deep reasoning
 - the task affects architecture, security, privacy, data, billing, or public APIs
 - the task requires specialized modality such as vision
 - the human explicitly requested that executor
 
-Record expensive executor usage in `spec/mcp/escalation-log.md` when required by project policy.
+Record approved external or expensive executor usage in `spec/mcp/escalation-log.md` when required by project policy.
 
 ## Minimal Response Shape
 

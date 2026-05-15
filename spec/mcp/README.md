@@ -2,11 +2,13 @@
 
 SpecRelay Framework supports MCP-driven multi-model and multi-tool orchestration.
 
-The orchestrator role may be performed by Codex or another capable agent. The executor for each task should be selected by capability, cost, availability, and verification needs.
+Current rollout mode is `codex-only`: Codex performs the model executor and orchestrator role, with local deterministic tools used first for search, lint, tests, builds, and verification.
+
+Multi-model routing remains part of the framework design, but additional executors should be treated as future MCP extension points until a project explicitly approves providers, budgets, privacy rules, and handoff controls.
 
 ## Core Rule
 
-Use the cheapest capable executor, not the strongest available model by default.
+Use local deterministic tools first, then Codex. Do not route to other model providers until they are approved for the project.
 
 ## Files
 
@@ -25,7 +27,7 @@ Use the cheapest capable executor, not the strongest available model by default.
 1. Classify the task.
 2. Identify required capabilities.
 3. Prefer deterministic local tools when possible.
-4. Select the cheapest capable model or tool.
+4. Use Codex for model reasoning or implementation when local tools are insufficient.
 5. Send a bounded handoff packet.
 6. Verify output.
 7. Escalate or fallback only when justified.

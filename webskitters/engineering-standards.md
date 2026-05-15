@@ -27,8 +27,7 @@ These standards apply to Webskitters projects using SpecRelay unless a project s
 
 ## AI Usage
 
-- Use the cheapest capable executor.
-- Use premium models only when justified by task complexity or risk.
+- Use local deterministic tools first, then Codex.
+- Use non-Codex or premium models only after explicit approval.
 - Do not send private client data to external models without approval.
 - Record assumptions and low-confidence inferences.
-
