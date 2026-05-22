@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
-    "chai": "^4.5.0",
+    "chai": "^6.2.2",
     "mocha": "^11.2.0"
   },
   "overrides": {
