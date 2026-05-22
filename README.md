@@ -165,6 +165,12 @@ Title: CTAIO
 Email: cto@webskitters.com  
 LinkedIn: https://linkedin.com/in/ayansarkar-webskitters
 
+## Security
+
+Please report security-sensitive issues privately by emailing cto@webskitters.com.
+
+Do not include secrets, tokens, credentials, or private client data in issues, pull requests, specs, prompts, examples, or test fixtures.
+
 ## Ownership
 
 SpecRelay Framework is proprietary intellectual property owned by Ayan Sarkar and Webskitters Technology Solutions Pvt. Ltd.

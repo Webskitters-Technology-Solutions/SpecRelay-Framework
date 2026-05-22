@@ -43,3 +43,4 @@ Initial SpecRelay Framework release.
 - MCP cost-router server example
 - distribution docs
 - Codex-only active rollout mode with future MCP model routes reserved for explicit approval
+- public repository security hardening with CI, CodeQL, dependency review, Dependabot, issue templates, and private vulnerability reporting

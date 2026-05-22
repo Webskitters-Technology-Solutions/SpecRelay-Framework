@@ -12,6 +12,9 @@
     "@playwright/test": "^1.52.0",
     "chai": "^4.5.0",
     "mocha": "^11.2.0"
+  },
+  "overrides": {
+    "diff": "^9.0.0",
+    "serialize-javascript": "^7.0.5"
   }
 }
-

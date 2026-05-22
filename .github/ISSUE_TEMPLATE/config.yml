@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: mailto:cto@webskitters.com
+    about: Please report security-sensitive issues privately by email.
